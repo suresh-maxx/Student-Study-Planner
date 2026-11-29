@@ -203,20 +203,18 @@ taskListEl.addEventListener("click", function(event) {
 function setFilter(filter) {
     currentFilter = filter;
 
-    let allFilterEl = document.getElementById("allFilter");
-    let pendingFilterEl = document.getElementById("pendingFilter");
-    let completedFilterEl = document.getElementById("completedFilter");
+    let filters = [
+        { key: "all", el: document.getElementById("allFilter") },
+        { key: "pending", el: document.getElementById("pendingFilter") },
+        { key: "completed", el: document.getElementById("completedFilter") }
+    ];
 
-    allFilterEl.classList.remove("active");
-    pendingFilterEl.classList.remove("active");
-    completedFilterEl.classList.remove("active");
+    for (let item of filters) {
+        let isSelected = item.key === filter;
 
-    if (filter === "all") {
-        allFilterEl.classList.add("active");
-    } else if (filter === "pending") {
-        pendingFilterEl.classList.add("active");
-    } else if (filter === "completed") {
-        completedFilterEl.classList.add("active");
+        item.el.classList.toggle("active", isSelected);
+        item.el.classList.toggle("btn-primary", isSelected);
+        item.el.classList.toggle("btn-outline-primary", !isSelected);
     }
 
     displayTasks();
