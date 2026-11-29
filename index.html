@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Study Planner</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Navbar Section -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-journal-bookmark-fill"></i>
+                Study Planner
+            </a>
+
+            <div class="ms-auto">
+                <button id="themeToggle">
+                    <i class="bi bi-moon-stars-fill"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- Main Container -->
+    <main class="container py-4">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section mb-4">
+
+            <h2>Welcome Back, Student! 👋</h2>
+
+            <p>Plan your day and achieve your study goals.</p>
+
+            <p id="currentDate"></p>
+
+        </section>
+
+
+        <!-- Statistics Section -->
+        <section class="row g-3 mb-4">
+
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Total Tasks</h5>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Pending Tasks</h5>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Completed Tasks</h5>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Add Task Section -->
+        <section class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h4 class="mb-3">
+                    <i class="bi bi-plus-circle"></i>
+                    Add New Study Task
+                </h4>
+
+                <form id="taskForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+
+                            <label for="taskTitle" class="form-label">
+                                Task Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="taskTitle"
+                                placeholder="Enter your study task"
+                                required>
+
+                        </div>
+
+
+                        <div class="col-12 col-md-6">
+
+                            <label for="subject" class="form-label">
+                                Subject
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="subject"
+                                required>
+
+                                <option value="">Select Subject</option>
+                                <option value="HTML">HTML & CSS</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="Bootstrap">Bootstrap</option>
+                                <option value="Python">Python</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="col-12 col-md-6">
+
+                            <label for="taskDate" class="form-label">
+                                Task Date
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="taskDate"
+                                required>
+
+                        </div>
+
+
+                        <div class="col-12 col-md-6">
+
+                            <label for="taskTime" class="form-label">
+                                Task Time
+                            </label>
+
+                            <input
+                                type="time"
+                                class="form-control"
+                                id="taskTime"
+                                required>
+
+                        </div>
+
+
+                        <div class="col-12">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100">
+
+                                <i class="bi bi-plus-lg"></i>
+                                Add Task
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Task List Section -->
+        <section class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="mb-2">
+                    <i class="bi bi-list-task"></i>
+                    My Study Tasks
+                </h4>
+                <p class="text-muted mb-4">
+                    Keep track of your learning goals and daily progress.
+                </p>
+
+                <!-- Task Filters -->
+                <div class="btn-group mb-3" role="group">
+
+                    <button
+                        class="btn btn-primary"
+                        id="allFilter">
+                        All
+                    </button>
+
+                    <button
+                        class="btn btn-outline-primary"
+                        id="pendingFilter">
+                        Pending
+                    </button>
+
+                    <button
+                        class="btn btn-outline-primary"
+                        id="completedFilter">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <!-- Tasks will be added here using JavaScript -->
+                <div id="taskList">
+
+                    <p class="text-muted text-center">
+                        No tasks added yet. Start planning your day!
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
