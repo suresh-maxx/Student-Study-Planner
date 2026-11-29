@@ -12,6 +12,9 @@ let completedTasksEl = document.getElementById("completedTasks");
 
 let themeToggleEl = document.getElementById("themeToggle");
 let currentDateEl = document.getElementById("currentDate");
+let allFilterEl = document.getElementById("allFilter");
+let pendingFilterEl = document.getElementById("pendingFilter");
+let completedFilterEl = document.getElementById("completedFilter");
 
 // Store tasks in local storage
 let tasks = JSON.parse(localStorage.getItem("studyTasks")) || [];
